@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --font-display: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Fira Code", ui-monospace, monospace;
+}
+
+@theme {
+  /* ── Brand ── */
+  --color-brand-primary: #1A6B3A;
+  --color-brand-primary-hover: #14532D;
+  --color-brand-accent: #2ECC71;
+  --color-brand-light: #D1FAE5;
+  --color-brand-xlight: #ECFDF5;
+
+  /* ── Sidebar (Dark Nav — ASCEND vibe) ── */
+  --color-sidebar-bg: #0F3D22;
+  --color-sidebar-hover: #174D2C;
+  --color-sidebar-active: #1A6B3A;
+  --color-sidebar-border: rgba(255, 255, 255, 0.1);
+  --color-sidebar-text: #A7F3D0;
+  --color-sidebar-text-muted: #6EE7B7;
+  --color-sidebar-text-active: #FFFFFF;
+
+  /* ── Surface & Background ── */
+  --color-bg-base: #F7FAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F0FDF4;
+  --color-surface-inset: #F3F4F6;
+
+  /* ── Border ── */
+  --color-border: #D1FAE5;
+  --color-border-strong: #6EE7B7;
+  --color-border-muted: #E5E7EB;
+
+  /* ── Semantic Status ── */
+  --color-status-green: #15803D;
+  --color-status-green-bg: #DCFCE7;
+  --color-status-amber: #B45309;
+  --color-status-amber-bg: #FEF3C7;
+  --color-status-red: #DC2626;
+  --color-status-red-bg: #FEE2E2;
+  --color-status-stale: #4B5563;
+  --color-status-stale-bg: #F3F4F6;
+  --color-status-manual: #6D28D9;
+  --color-status-manual-bg: #EDE9FE;
+
+  /* ── Text ── */
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-disabled: #9CA3AF;
+  --color-text-on-dark: #F9FAFB;
+  --color-text-on-brand: #FFFFFF;
+  --color-text-link: #1A6B3A;
+  --color-text-link-hover: #14532D;
+
+  /* ── Alert / Warning ── */
+  --color-alert-info: #0369A1;
+  --color-alert-info-bg: #E0F2FE;
+  --color-alert-warning: #B45309;
+  --color-alert-warning-bg: #FFFBEB;
+  --color-alert-danger: #DC2626;
+  --color-alert-danger-bg: #FEF2F2;
+  --color-alert-offline: #B45309;
+  --color-alert-offline-bg: #FEF3C7;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--font-body);
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+  }
+
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Visually hidden utility per modern-web-guidance */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Nested scrollable region stability */
+.scroll-panel {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Accessible table wrapper */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Form validation only after interaction (:user-invalid / fallback) */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-status-red);
+  background-color: var(--color-alert-danger-bg);
+}
+
+.field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--color-status-green);
+}
+
+/* Sortable header button alignment & indicator per sortable-table guide */
+th:has(> button.sort-header-btn) {
+  padding: 0;
+}
+
+.sort-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.625rem 1rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+th[aria-sort] .sort-header-btn {
+  color: var(--color-brand-primary);
+}
+
+/* MapLibre popup clean framing */
+.maplibregl-popup-content {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--color-border-muted) !important;
+  box-shadow: 0 4px 16px rgba(15, 61, 34, 0.14) !important;
+  overflow: hidden;
+  font-family: var(--font-body);
+}
+
+.maplibregl-popup-close-button {
+  right: 6px;
+  top: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.maplibregl-popup-close-button:hover {
+  background-color: var(--color-surface-inset);
+  color: var(--color-text-primary);
+}
